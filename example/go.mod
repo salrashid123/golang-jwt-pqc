@@ -9,10 +9,10 @@ require (
 	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/salrashid123/golang-jwt-pqc v0.0.51
-	github.com/salrashid123/golang-jwt-pqc/awskms v0.0.51
-	github.com/salrashid123/golang-jwt-pqc/gcpkms v0.0.51
-	github.com/salrashid123/golang-jwt-pqc/mldsa v0.0.51
-	github.com/salrashid123/golang-jwt-pqc/vault v0.0.51
+	github.com/salrashid123/golang-jwt-pqc/awskms v0.0.60
+	github.com/salrashid123/golang-jwt-pqc/gcpkms v0.0.60
+	github.com/salrashid123/golang-jwt-pqc/mldsa v0.0.60
+	github.com/salrashid123/golang-jwt-pqc/vault v0.0.60
 	golang.org/x/oauth2 v0.36.0
 	google.golang.org/api v0.293.0
 )
@@ -78,9 +78,9 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 )
 
-replace (
-	github.com/salrashid123/golang-jwt-pqc/awskms => ../awskms
-	github.com/salrashid123/golang-jwt-pqc/gcpkms => ../gcpkms
-	github.com/salrashid123/golang-jwt-pqc/mldsa => ../mldsa
-	github.com/salrashid123/golang-jwt-pqc/vault => ../vault
-)
+// replace (
+// 	github.com/salrashid123/golang-jwt-pqc/awskms => ../awskms
+// 	github.com/salrashid123/golang-jwt-pqc/gcpkms => ../gcpkms
+// 	github.com/salrashid123/golang-jwt-pqc/mldsa => ../mldsa
+// 	github.com/salrashid123/golang-jwt-pqc/vault => ../vault
+// )

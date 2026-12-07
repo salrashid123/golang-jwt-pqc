@@ -124,6 +124,14 @@ github.com/ryanuber/go-glob v1.0.0 h1:iQh3xXAumdQ+4Ufa5b25cRpC5TYKlno6hsv6Cb3pkB
 github.com/ryanuber/go-glob v1.0.0/go.mod h1:807d1WSdnB0XRJzKNil9Om6lcp/3a0v4qIHxIXzX/Yc=
 github.com/salrashid123/golang-jwt-pqc v0.0.51 h1:nMv9/7/au1c4olfcYsYT6Nppn/o8JBiDmBsb3wtBSlY=
 github.com/salrashid123/golang-jwt-pqc v0.0.51/go.mod h1:ojUEv31jppOfnOs+e7VMdUKnJQcNXcqS4W46eMf74C4=
+github.com/salrashid123/golang-jwt-pqc/awskms v0.0.60 h1:L/0lMAsoFHMTNB/b4eYQCn0tP8b2I0BE5PGTHs0OGo4=
+github.com/salrashid123/golang-jwt-pqc/awskms v0.0.60/go.mod h1:yUpl/GDkEBPoTLTAhIMpbsMg4rBp5Wx+GHDsQRhuNDc=
+github.com/salrashid123/golang-jwt-pqc/gcpkms v0.0.60 h1:Y1Ve4YYWmEFDFxprQb9tGyA8iS2IPw8Vnc1EkjnKlqM=
+github.com/salrashid123/golang-jwt-pqc/gcpkms v0.0.60/go.mod h1:JF/rhO2Ut8wAgQGOMIe2CMbRbrmP6O5XT7X4lM/5jpg=
+github.com/salrashid123/golang-jwt-pqc/mldsa v0.0.60 h1:BR2ODgb2WX28S+fMxBRTpf5FnQ2nBelmSlI06JQuC8w=
+github.com/salrashid123/golang-jwt-pqc/mldsa v0.0.60/go.mod h1:lpSpUZtt8dd+i6mxJHNWwQozJV3WUexYv7RQrTeMCoI=
+github.com/salrashid123/golang-jwt-pqc/vault v0.0.60 h1:W9Ejvumj7NSao5r/ydgNaPLv7If/X5lWzMTqQuo9bwE=
+github.com/salrashid123/golang-jwt-pqc/vault v0.0.60/go.mod h1:8bFFUQ5wCSfTXCuKRHjl+DmCoyeQmBJGLqG+8BkglVM=
 github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
