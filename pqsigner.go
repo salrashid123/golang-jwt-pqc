@@ -2,8 +2,6 @@ package jwtpqc
 
 import (
 	"context"
-	"encoding/asn1"
-	"encoding/pem"
 	"errors"
 	"fmt"
 
@@ -119,68 +117,4 @@ func (s *SigningMethodPQ) Verify(signingString string, signature []byte, key int
 
 func (k *SignerConfig) PublicKey() (*mldsa.PublicKey, error) {
 	return k.Signer.GetPublicKey()
-}
-
-func GetSubjectPublicKeyInfoFromPEM(in []byte) (*mldsa.PublicKey, error) {
-
-	pubPEMblock, rest := pem.Decode(in)
-	if len(rest) != 0 {
-		return &mldsa.PublicKey{}, fmt.Errorf("trailing data found during pemDecode")
-	}
-
-	var si SubjectPublicKeyInfo
-
-	_, err := asn1.Unmarshal(pubPEMblock.Bytes, &si)
-	if err != nil {
-		return &mldsa.PublicKey{}, fmt.Errorf("Error unmarshalling pem key %v", err)
-	}
-	var params mldsa.Parameters
-	if si.Algorithm.Algorithm.Equal(OidMLDSA44) {
-		params = mldsa.MLDSA44()
-	} else if si.Algorithm.Algorithm.Equal(OidMLDSA65) {
-		params = mldsa.MLDSA65()
-	} else if si.Algorithm.Algorithm.Equal(OidMLDSA87) {
-		params = mldsa.MLDSA87()
-	} else {
-		return &mldsa.PublicKey{}, fmt.Errorf("unsupported algorithm %s\n", si.Algorithm.Algorithm)
-	}
-	s, err := mldsa.NewPublicKey(params, si.PublicKey.Bytes)
-	if err != nil {
-		return &mldsa.PublicKey{}, fmt.Errorf("Error recreating public key %v", err)
-	}
-	return s, nil
-
-}
-
-func GetPrivateKeyInfoFromPEM(in []byte) (*mldsa.PrivateKey, error) {
-
-	pubPEMblock, rest := pem.Decode(in)
-	if len(rest) != 0 {
-		return &mldsa.PrivateKey{}, fmt.Errorf("trailing data found during pemDecode")
-	}
-
-	var si PrivateKeyInfo
-
-	_, err := asn1.Unmarshal(pubPEMblock.Bytes, &si)
-	if err != nil {
-		return &mldsa.PrivateKey{}, fmt.Errorf("Error unmarshalling pem key %v", err)
-	}
-
-	var params mldsa.Parameters
-
-	if si.PrivateKeyAlgorithm.Algorithm.Equal(OidMLDSA44) {
-		params = mldsa.MLDSA44()
-	} else if si.PrivateKeyAlgorithm.Algorithm.Equal(OidMLDSA65) {
-		params = mldsa.MLDSA65()
-	} else if si.PrivateKeyAlgorithm.Algorithm.Equal(OidMLDSA87) {
-		params = mldsa.MLDSA87()
-	} else {
-		return &mldsa.PrivateKey{}, fmt.Errorf("unsupported algorithm %s\n", si.PrivateKeyAlgorithm.Algorithm)
-	}
-	s, err := mldsa.NewPrivateKey(params, si.PrivateKey)
-	if err != nil {
-		return &mldsa.PrivateKey{}, fmt.Errorf("Error recreating private key %v", err)
-	}
-	return s, nil
-
 }

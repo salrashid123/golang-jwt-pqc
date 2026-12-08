@@ -44,7 +44,7 @@ Please note the latest version of this library requires the `crypto/mldsa` which
 * [Misc](#misc)
   * [Private Key Formats](#private-key-formats)
     * [Openssl Formats](#openssl-formats)
-  * [PEM Key Conversion](#pem-key-conversion)
+  * [PEM Key Conversion Utility](#pem-key-conversion-utility)
   * [Parsing and Generating JWK](#parsing-and-generating-jwk)
 
 ---
@@ -399,6 +399,17 @@ As mentioned, this repo only supports the `bare-seed` format.  I'm using that fo
 * [OpenSSL Position and Plans on Private Key Formats for the ML-KEM and ML-DSA Post-quantum (PQ) Algorithms](https://openssl-library.org/post/2025-01-21-blog-positionandplans/)
 * [Let’s All Agree to Use Seeds as ML-KEM Keys](https://words.filippo.io/ml-kem-seeds/)
 
+
+#### PEM Key Conversion Utility
+
+This library also supports utility functions to convert between PEM and MLDSA go key formats
+
+```golang
+func GetPEMFromMLDSAPrivateKey(pr *mldsa.PrivateKey) ([]byte, error)
+func GetPEMFromMLDSAPublicKey(pu *mldsa.PublicKey) ([]byte, error)
+func GetSubjectPublicKeyInfoFromPEM(in []byte) (*mldsa.PublicKey, error)
+func GetPrivateKeyInfoFromPEM(in []byte) (*mldsa.PrivateKey, error)
+```
 
 ##### openssl formats
 
