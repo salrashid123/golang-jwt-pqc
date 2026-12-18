@@ -37,7 +37,7 @@ func TestKMSDSA65(t *testing.T) {
 	publicPEM, err := os.ReadFile("../example/certs/ml-dsa-65-public-gcpkms.pem")
 	require.NoError(t, err)
 
-	pu, err := jwtsigner.GetSubjectPublicKeyInfoFromPEM(publicPEM)
+	pu, err := jwtsigner.GetMLDSAPublicFromPEM(publicPEM)
 	require.NoError(t, err)
 
 	ctx := context.Background()

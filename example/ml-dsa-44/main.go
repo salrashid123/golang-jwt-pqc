@@ -28,7 +28,7 @@ func main() {
 		log.Fatalf("%v", err)
 	}
 
-	publicKey, err := jwtsigner.GetSubjectPublicKeyInfoFromPEM(pubKeyPEMBytes)
+	publicKey, err := jwtsigner.GetMLDSAPublicFromPEM(pubKeyPEMBytes)
 	if err != nil {
 		log.Fatalf("%v", err)
 	}
@@ -40,7 +40,7 @@ func main() {
 		log.Fatalf("%v", err)
 	}
 
-	privateKey, err := jwtsigner.GetPrivateKeyInfoFromPEM(privKeyPEMBytes)
+	privateKey, err := jwtsigner.GetMLDSAPrivateFromPEM(privKeyPEMBytes)
 	if err != nil {
 		log.Fatalf("%v", err)
 	}

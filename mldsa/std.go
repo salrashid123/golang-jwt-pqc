@@ -56,7 +56,7 @@ func (s *MLDSA) Sign(signingString string, key interface{}) ([]byte, error) {
 	return signedBytes, nil
 }
 
-func (k *MLDSA) GetPublicKey() (*mldsa.PublicKey, error) {
+func (k *MLDSA) GetPublicKey() (crypto.PublicKey, error) {
 
 	if k.PublicKey == nil && k.PrivateKey == nil {
 		return &mldsa.PublicKey{}, fmt.Errorf("golang-jwt-pqc: both public and private key cannot be null")

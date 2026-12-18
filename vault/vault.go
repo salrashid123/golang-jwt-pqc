@@ -2,6 +2,7 @@ package vault
 
 import (
 	"context"
+	"crypto"
 	"crypto/x509/pkix"
 	"encoding/asn1"
 	"encoding/base64"
@@ -21,7 +22,7 @@ type Vault struct {
 	jwtsigner.JWTSigner
 	VaultClient *api.Client      // required
 	KeyName     string           // transit/keys/my-signing-key
-	PublicKey   *mldsa.PublicKey // needed for verify
+	PublicKey   crypto.PublicKey // needed for verify
 }
 
 func (s *Vault) Sign(signingString string, key interface{}) ([]byte, error) {
@@ -74,7 +75,7 @@ func (s *Vault) Sign(signingString string, key interface{}) ([]byte, error) {
 	return sigB, nil
 }
 
-func (k *Vault) GetPublicKey() (*mldsa.PublicKey, error) {
+func (k *Vault) GetPublicKey() (crypto.PublicKey, error) {
 
 	if k.PublicKey == nil {
 

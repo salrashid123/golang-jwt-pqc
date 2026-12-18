@@ -40,7 +40,7 @@ func TestDSA44(t *testing.T) {
 	privatePEM, err := os.ReadFile("../example/certs/bare_seed/ml-dsa-44-private.pem")
 	require.NoError(t, err)
 
-	rprkix, err := jwtsigner.GetPrivateKeyInfoFromPEM(privatePEM)
+	rprkix, err := jwtsigner.GetMLDSAPrivateFromPEM(privatePEM)
 	require.NoError(t, err)
 
 	pubFromPrivate := rprkix.PublicKey()
@@ -98,7 +98,7 @@ func TestDSA65(t *testing.T) {
 	privatePEM, err := os.ReadFile("../example/certs/bare_seed/ml-dsa-65-private.pem")
 	require.NoError(t, err)
 
-	rprkix, err := jwtsigner.GetPrivateKeyInfoFromPEM(privatePEM)
+	rprkix, err := jwtsigner.GetMLDSAPrivateFromPEM(privatePEM)
 	require.NoError(t, err)
 
 	pubFromPrivate := rprkix.PublicKey()
@@ -158,7 +158,7 @@ func TestDSA87(t *testing.T) {
 	privatePEM, err := os.ReadFile("../example/certs/bare_seed/ml-dsa-87-private.pem")
 	require.NoError(t, err)
 
-	rprkix, err := jwtsigner.GetPrivateKeyInfoFromPEM(privatePEM)
+	rprkix, err := jwtsigner.GetMLDSAPrivateFromPEM(privatePEM)
 	require.NoError(t, err)
 
 	pubFromPrivate := rprkix.PublicKey()

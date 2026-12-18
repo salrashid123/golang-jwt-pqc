@@ -2,6 +2,7 @@ package jwtpqc
 
 import (
 	"context"
+	"crypto"
 	"errors"
 	"fmt"
 
@@ -18,7 +19,7 @@ const (
 // JWTSigner one of jwtpwc.MLDSA or jwtpqc.GCPKMS
 type JWTSigner interface {
 	jwt.SigningMethod
-	GetPublicKey() (*mldsa.PublicKey, error)
+	GetPublicKey() (crypto.PublicKey, error)
 }
 
 type SignerConfig struct {
@@ -113,8 +114,4 @@ func (s *SigningMethodPQ) Verify(signingString string, signature []byte, key int
 		return fmt.Errorf("golang-jwt-pqc: Error unsupported key %T", key)
 	}
 	return mldsa.Verify(p, []byte(signingString), signature, nil)
-}
-
-func (k *SignerConfig) PublicKey() (*mldsa.PublicKey, error) {
-	return k.Signer.GetPublicKey()
 }

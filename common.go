@@ -137,7 +137,7 @@ func GetPEMFromMLDSAPublicKey(pu *mldsa.PublicKey) ([]byte, error) {
 	return pemBytes, nil
 }
 
-func GetSubjectPublicKeyInfoFromPEM(in []byte) (*mldsa.PublicKey, error) {
+func GetMLDSAPublicFromPEM(in []byte) (*mldsa.PublicKey, error) {
 
 	pubPEMblock, rest := pem.Decode(in)
 	if len(rest) != 0 {
@@ -168,7 +168,7 @@ func GetSubjectPublicKeyInfoFromPEM(in []byte) (*mldsa.PublicKey, error) {
 
 }
 
-func GetPrivateKeyInfoFromPEM(in []byte) (*mldsa.PrivateKey, error) {
+func GetMLDSAPrivateFromPEM(in []byte) (*mldsa.PrivateKey, error) {
 
 	pubPEMblock, rest := pem.Decode(in)
 	if len(rest) != 0 {

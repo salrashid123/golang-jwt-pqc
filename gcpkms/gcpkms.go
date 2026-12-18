@@ -2,6 +2,7 @@ package gcpkms
 
 import (
 	"context"
+	"crypto"
 	"errors"
 	"fmt"
 
@@ -18,7 +19,7 @@ type GCPKMS struct {
 	jwtsigner.JWTSigner
 	KMSURI    string // needed to sign
 	KMSClient *cloudkms.KeyManagementClient
-	PublicKey *mldsa.PublicKey // needed for verify
+	PublicKey crypto.PublicKey // needed for verify
 }
 
 func (s *GCPKMS) Sign(signingString string, key interface{}) ([]byte, error) {
@@ -63,7 +64,7 @@ func (s *GCPKMS) Sign(signingString string, key interface{}) ([]byte, error) {
 	return dresp.Signature, nil
 }
 
-func (k *GCPKMS) GetPublicKey() (*mldsa.PublicKey, error) {
+func (k *GCPKMS) GetPublicKey() (crypto.PublicKey, error) {
 
 	if k.PublicKey == nil {
 

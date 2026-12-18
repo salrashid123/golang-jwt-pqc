@@ -2,6 +2,7 @@ package awskms
 
 import (
 	"context"
+	"crypto"
 	"encoding/asn1"
 	"errors"
 	"fmt"
@@ -19,7 +20,7 @@ type AWSKMS struct {
 	KeyID     string           // required
 	Region    string           // required
 	KMSClient *kms.Client      // optional
-	PublicKey *mldsa.PublicKey // needed for verify
+	PublicKey crypto.PublicKey // needed for verify
 }
 
 func (s *AWSKMS) Sign(signingString string, key interface{}) ([]byte, error) {
@@ -68,7 +69,7 @@ func (s *AWSKMS) Sign(signingString string, key interface{}) ([]byte, error) {
 	return resp.Signature, nil
 }
 
-func (k *AWSKMS) GetPublicKey() (*mldsa.PublicKey, error) {
+func (k *AWSKMS) GetPublicKey() (crypto.PublicKey, error) {
 
 	if k.PublicKey == nil {
 
