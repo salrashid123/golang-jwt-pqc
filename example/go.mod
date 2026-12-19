@@ -8,11 +8,11 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/kms v1.51.1
 	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/hashicorp/vault/api v1.23.0
-	github.com/salrashid123/golang-jwt-pqc v0.0.61
-	github.com/salrashid123/golang-jwt-pqc/awskms v0.0.60
-	github.com/salrashid123/golang-jwt-pqc/gcpkms v0.0.60
-	github.com/salrashid123/golang-jwt-pqc/mldsa v0.0.60
-	github.com/salrashid123/golang-jwt-pqc/vault v0.0.60
+	github.com/salrashid123/golang-jwt-pqc v0.0.62
+	github.com/salrashid123/golang-jwt-pqc/awskms v0.0.62
+	github.com/salrashid123/golang-jwt-pqc/gcpkms v0.0.62
+	github.com/salrashid123/golang-jwt-pqc/mldsa v0.0.62
+	github.com/salrashid123/golang-jwt-pqc/vault v0.0.62
 	golang.org/x/oauth2 v0.36.0
 	google.golang.org/api v0.279.0
 )

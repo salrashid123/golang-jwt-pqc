@@ -119,8 +119,8 @@ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZb
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/ryanuber/go-glob v1.0.0 h1:iQh3xXAumdQ+4Ufa5b25cRpC5TYKlno6hsv6Cb3pkBk=
 github.com/ryanuber/go-glob v1.0.0/go.mod h1:807d1WSdnB0XRJzKNil9Om6lcp/3a0v4qIHxIXzX/Yc=
-github.com/salrashid123/golang-jwt-pqc v0.0.61 h1:rcabydoIorU0OZLcFeTlW8tvd29P5WYfl5SenEuQtI0=
-github.com/salrashid123/golang-jwt-pqc v0.0.61/go.mod h1:lVN1nOvrieiUIpzWxOTfWRkSMw3Hj0UyVC8DA36EwLM=
+github.com/salrashid123/golang-jwt-pqc v0.0.62 h1:74wQQCcedEOTgMi3dqteXZ8oicdshmzzParDHRgSnDE=
+github.com/salrashid123/golang-jwt-pqc v0.0.62/go.mod h1:lVN1nOvrieiUIpzWxOTfWRkSMw3Hj0UyVC8DA36EwLM=
 github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
